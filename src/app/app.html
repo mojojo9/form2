@@ -1,0 +1,127 @@
+<div class="container">
+  <form #form="ngForm" (ngSubmit)="onSubmit()" *ngIf="!isSubmitted" class="form">
+    <h2>Write to us</h2>
+    
+    <div class="form-group">
+      <label for="name">Your name:</label>
+      <input 
+        type="text" 
+        id="name" 
+        name="name" 
+        [(ngModel)]="formData.name"
+        #name="ngModel"
+        required
+        [class.error]="name.invalid && name.touched"
+        [class.valid]="name.valid && name.touched">
+      <span class="error-message" *ngIf="name.invalid && name.touched">
+        Name is required
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Your Email:</label>
+      <input 
+        type="email" 
+        id="email" 
+        name="email" 
+        [(ngModel)]="formData.email"
+        #email="ngModel"
+        required
+        email
+        [class.error]="email.invalid && email.touched"
+        [class.valid]="email.valid && email.touched">
+      <span class="error-message" *ngIf="email.invalid && email.touched">
+        <span *ngIf="email.errors?.['required']">Email is required</span>
+        <span *ngIf="email.errors?.['email']">Please enter a valid email</span>
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Your phone:</label>
+      <input 
+        type="tel" 
+        id="phone" 
+        name="phone" 
+        [(ngModel)]="formData.phone"
+        #phone="ngModel"
+        required
+        pattern="^[\+]?[1-9][\d]{0,15}$"
+        [class.error]="phone.invalid && phone.touched"
+        [class.valid]="phone.valid && phone.touched">
+      <span class="error-message" *ngIf="phone.invalid && phone.touched">
+        <span *ngIf="phone.errors?.['required']">Phone is required</span>
+        <span *ngIf="phone.errors?.['pattern']">Please enter a valid phone number</span>
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="subject">Subject:</label>
+      <select 
+        id="subject" 
+        name="subject" 
+        [(ngModel)]="formData.subject"
+        #subject="ngModel"
+        required
+        [class.error]="subject.invalid && subject.touched"
+        [class.valid]="subject.valid && subject.touched">
+        <option value="">Select subject</option>
+        <option value="tech-support">Technical Support</option>
+        <option value="sales">Sales</option>
+        <option value="other">Other</option>
+      </select>
+      <span class="error-message" *ngIf="subject.invalid && subject.touched">
+        Subject is required
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="message">Your message:</label>
+      <textarea 
+        id="message" 
+        name="message" 
+        [(ngModel)]="formData.message"
+        #message="ngModel"
+        required
+        rows="4"
+        [class.error]="message.invalid && message.touched"
+        [class.valid]="message.valid && message.touched"></textarea>
+      <span class="error-message" *ngIf="message.invalid && message.touched">
+        Message is required
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="captcha">Captcha:</label>
+      <div class="captcha-container">
+        <div class="captcha-display">{{ captchaText }}</div>
+        <button type="button" (click)="generateCaptcha()" class="refresh-btn">↻</button>
+      </div>
+      <input 
+        type="text" 
+        id="captcha" 
+        name="captcha" 
+        [(ngModel)]="formData.captcha"
+        #captcha="ngModel"
+        required
+        [class.error]="captcha.invalid && captcha.touched"
+        [class.valid]="captcha.valid && captcha.touched">
+      <span class="error-message" *ngIf="captcha.invalid && captcha.touched">
+        <span *ngIf="captcha.errors?.['required']">Captcha is required</span>
+        <span *ngIf="captcha.errors?.['captchaMismatch']">Captcha does not match</span>
+      </span>
+    </div>
+
+    <button 
+      type="submit" 
+      class="submit-btn"
+      [disabled]="form.invalid || isCaptchaInvalid()">
+      Send message!
+    </button>
+  </form>
+
+  <div *ngIf="isSubmitted" class="success-message">
+    <h3>Message sent successfully!</h3>
+    <p>Thank you for your message. We will contact you soon.</p>
+    <button (click)="resetForm()" class="submit-btn">Send another message</button>
+  </div>
+</div>
